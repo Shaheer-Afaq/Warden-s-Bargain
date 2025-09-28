@@ -6,8 +6,11 @@ var unlocked: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$popup.visible = false
+	popup_opened = false
 	if ID in Manager.unlocked_doors:
 		unlock()
+	else:
+		unlocked = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -33,7 +36,8 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 	popup_opened = false
 	
 func unlock():
-	$AudioStreamPlayer2D.play(0)
+	if popup_opened:
+		$AudioStreamPlayer2D.play(0)
 	unlocked = true
 	popup_opened = false
 	$popup.visible = false
