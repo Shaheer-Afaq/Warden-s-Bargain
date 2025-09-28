@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://dki8uvb1vdlca"]
+
+[ext_resource type="Script" uid="uid://dl4xc6fqg2obh" path="res://Scripts/checkpoint.gd" id="1_2cwi7"]
+[ext_resource type="Texture2D" uid="uid://bxtcjaplcf7hj" path="res://Assets/Flag.png" id="1_lbcco"]
+[ext_resource type="AudioStream" uid="uid://dftrfly2m7ngw" path="res://Assets/checkpoint.wav" id="3_e75gc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkya8"]
+size = Vector2(600, 610)
+
+[node name="checkpoint" type="Area2D"]
+scale = Vector2(0.03, 0.03)
+collision_mask = 2
+script = ExtResource("1_2cwi7")
+ID = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_lbcco")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3.81469e-05, 5.00003)
+shape = SubResource("RectangleShape2D_jkya8")
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_e75gc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

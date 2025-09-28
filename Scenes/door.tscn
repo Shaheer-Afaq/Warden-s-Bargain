@@ -1,0 +1,102 @@
+[gd_scene load_steps=11 format=3 uid="uid://bj1s28qcpm2gx"]
+
+[ext_resource type="Script" uid="uid://b1k5e1tsjicuf" path="res://Scripts/door.gd" id="1_p0e35"]
+[ext_resource type="Texture2D" uid="uid://bshgpt7kcxi5h" path="res://Assets/door.png" id="1_w6aom"]
+[ext_resource type="FontFile" uid="uid://c5iic5g8y7baw" path="res://Assets/BloodyModes-gwwYp.ttf" id="3_fahql"]
+[ext_resource type="AudioStream" uid="uid://bwm74rkfxmw87" path="res://Assets/door.mp3" id="4_ab4ky"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0e35"]
+atlas = ExtResource("1_w6aom")
+region = Rect2(0, 0, 16, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fahql"]
+atlas = ExtResource("1_w6aom")
+region = Rect2(16, 0, 16, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ab4ky"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0e35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fahql")
+}],
+"loop": true,
+"name": &"state",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w6aom"]
+size = Vector2(7, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ab4ky"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fahql"]
+size = Vector2(34, 32)
+
+[node name="Door" type="StaticBody2D"]
+texture_filter = 1
+collision_mask = 0
+script = ExtResource("1_p0e35")
+ID = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ab4ky")
+animation = &"state"
+frame_progress = 0.0240008
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+texture_filter = 1
+position = Vector2(-4.5, 0)
+shape = SubResource("RectangleShape2D_w6aom")
+
+[node name="popup" type="Control" parent="."]
+visible = false
+z_index = 4
+layout_mode = 3
+anchors_preset = 0
+offset_left = -24.0
+offset_top = -56.0
+offset_right = 16.0
+offset_bottom = -16.0
+
+[node name="Label" type="Label" parent="popup"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -11.0
+offset_top = 9.0
+offset_right = 242.0
+offset_bottom = 154.0
+scale = Vector2(0.240001, 0.28)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_fahql")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_ab4ky")
+text = "Press Key To Sacrifice
+1) -1 heart
+2) -20% speed
+3) -20% jump "
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-4, 0)
+shape = SubResource("RectangleShape2D_fahql")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_ab4ky")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

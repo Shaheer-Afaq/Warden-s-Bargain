@@ -1,0 +1,434 @@
+[gd_scene load_steps=22 format=3 uid="uid://vf16m76fovf1"]
+
+[ext_resource type="Script" uid="uid://bmx3tl7whuuv8" path="res://Scripts/game.gd" id="1_i6g32"]
+[ext_resource type="Texture2D" uid="uid://blotxmcniyemx" path="res://Assets/heart.png" id="2_o5yvi"]
+[ext_resource type="PackedScene" uid="uid://b3dm2fm567use" path="res://Scenes/player.tscn" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://dyc7k1e75jo3k" path="res://Scenes/map.tscn" id="2_wrm1d"]
+[ext_resource type="FontFile" uid="uid://ehlm7o3a62dg" path="res://Assets/BreeSerif-Regular.ttf" id="3_rku1e"]
+[ext_resource type="PackedScene" uid="uid://kpikmeagpr6i" path="res://Scenes/killzone.tscn" id="4_3dryh"]
+[ext_resource type="FontFile" uid="uid://c5iic5g8y7baw" path="res://Assets/BloodyModes-gwwYp.ttf" id="5_1phco"]
+[ext_resource type="AudioStream" uid="uid://4qeov13e4k7m" path="res://Assets/game_theme.mp3" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://bj1s28qcpm2gx" path="res://Scenes/door.tscn" id="6_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://w0gmprp6b5dm" path="res://Scenes/spike.tscn" id="6_i6g32"]
+[ext_resource type="PackedScene" uid="uid://dvrgdq73uv6pt" path="res://Scenes/enemy.tscn" id="7_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://dki8uvb1vdlca" path="res://Scenes/checkpoint.tscn" id="8_v158k"]
+[ext_resource type="PackedScene" uid="uid://cehluf820acc" path="res://Scenes/platform.tscn" id="10_ldgsr"]
+[ext_resource type="AudioStream" uid="uid://h02vp0idoumq" path="res://Assets/win.wav" id="13_rfjv2"]
+
+[sub_resource type="Animation" id="Animation_v158k"]
+length = 1.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(279, 72)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../platform2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(295.972, 232)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../platform3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(104, 232)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../platform:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(776, 374)]
+}
+
+[sub_resource type="Animation" id="Animation_1l0tm"]
+resource_name = "move"
+length = 1.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.26667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(279, 72), Vector2(279, 152)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../platform2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.26667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(295.972, 232), Vector2(214.972, 232)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../platform3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.26),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(104, 232), Vector2(170, 232)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../platform:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.26),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(776, 374), Vector2(776, 90)]
+}
+
+[sub_resource type="Animation" id="Animation_1phco"]
+resource_name = "p3"
+length = 0.7
+loop_mode = 2
+
+[sub_resource type="Animation" id="Animation_nb51f"]
+resource_name = "p4"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h4fw4"]
+_data = {
+&"RESET": SubResource("Animation_v158k"),
+&"move": SubResource("Animation_1l0tm"),
+&"p3": SubResource("Animation_1phco"),
+&"p4": SubResource("Animation_nb51f")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rku1e"]
+size = Vector2(60, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rfjv2"]
+size = Vector2(115, 60)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_i6g32")
+
+[node name="platforms" type="Node" parent="."]
+
+[node name="platform" parent="platforms" instance=ExtResource("10_ldgsr")]
+position = Vector2(776, 374)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platforms/platform"]
+libraries = {
+&"": SubResource("AnimationLibrary_h4fw4")
+}
+autoplay = "move"
+
+[node name="platform2" parent="platforms" instance=ExtResource("10_ldgsr")]
+position = Vector2(295.972, 232)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platforms/platform2"]
+libraries = {
+&"": SubResource("AnimationLibrary_h4fw4")
+}
+autoplay = "RESET"
+
+[node name="platform3" parent="platforms" instance=ExtResource("10_ldgsr")]
+position = Vector2(104, 232)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platforms/platform3"]
+libraries = {
+&"": SubResource("AnimationLibrary_h4fw4")
+}
+autoplay = "RESET"
+
+[node name="platform4" parent="platforms" instance=ExtResource("10_ldgsr")]
+position = Vector2(279, 72)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platforms/platform4"]
+libraries = {
+&"": SubResource("AnimationLibrary_h4fw4")
+}
+autoplay = "move"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+scale = Vector2(0.3, 0.3)
+transform = Transform2D(0.3, 0, 0, 0.3, 0, 0)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+offset_left = 146.667
+offset_top = 110.0
+offset_right = 371.667
+offset_bottom = 335.0
+texture = ExtResource("2_o5yvi")
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_left = 420.0
+offset_top = 110.0
+offset_right = 652.0
+offset_bottom = 330.0
+theme_override_fonts/font = ExtResource("3_rku1e")
+theme_override_font_sizes/font_size = 161
+text = "."
+
+[node name="spikes" type="Node" parent="."]
+
+[node name="Spike" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(200, 72)
+
+[node name="Spike2" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(827, 377)
+
+[node name="Spike5" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(841, 377)
+
+[node name="Spike6" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(855, 377)
+
+[node name="Spike7" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(603, 376)
+
+[node name="Spike8" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(617, 376)
+
+[node name="Spike9" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(631, 376)
+
+[node name="Spike10" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(561, 376)
+
+[node name="Spike13" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(547, 376)
+
+[node name="Spike14" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(533, 376)
+
+[node name="Spike11" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(575, 376)
+
+[node name="Spike12" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(589, 376)
+
+[node name="Spike32" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(476, 376)
+
+[node name="Spike33" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(490, 376)
+
+[node name="Spike34" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(504, 376)
+
+[node name="Spike35" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(434, 376)
+
+[node name="Spike36" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(420, 376)
+
+[node name="Spike37" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(406, 376)
+
+[node name="Spike38" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(448, 376)
+
+[node name="Spike39" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(462, 376)
+
+[node name="Spike43" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(408, 299)
+
+[node name="Spike44" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(394, 299)
+
+[node name="Spike45" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(380, 299)
+
+[node name="Spike46" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(422, 299)
+
+[node name="Spike15" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(285, 248)
+
+[node name="Spike16" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(299, 248)
+
+[node name="Spike17" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(313, 248)
+
+[node name="Spike18" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(243, 248)
+
+[node name="Spike19" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(229, 248)
+
+[node name="Spike20" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(257, 248)
+
+[node name="Spike21" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(271, 248)
+
+[node name="Spike22" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(187, 248)
+
+[node name="Spike23" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(201, 248)
+
+[node name="Spike24" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(215, 248)
+
+[node name="Spike25" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(145, 248)
+
+[node name="Spike26" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(131, 248)
+
+[node name="Spike27" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(159, 248)
+
+[node name="Spike28" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(173, 248)
+
+[node name="Spike29" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(89, 248)
+
+[node name="Spike30" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(103, 248)
+
+[node name="Spike31" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(117, 248)
+
+[node name="Spike4" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(232, 72)
+
+[node name="Spike3" parent="spikes" instance=ExtResource("6_i6g32")]
+position = Vector2(216, 72)
+
+[node name="Map" parent="." instance=ExtResource("2_wrm1d")]
+layer_0/tile_data = PackedInt32Array(1, 131072, 1, 2, 131072, 1, 3, 131072, 1, 4, 131072, 1, 5, 131072, 1, 6, 131072, 1, 7, 131072, 1, 8, 131072, 1, 9, 131072, 1, 10, 131072, 1, 11, 131072, 1, 12, 131072, 1, 13, 131072, 1, 14, 131072, 1, 15, 131072, 1, 16, 131072, 1, 17, 131072, 1, 18, 131072, 1, 19, 131072, 1, 20, 131072, 1, 21, 131072, 1, 22, 131072, 1, 23, 131072, 1, 24, 131072, 1, 25, 131072, 1, 26, 131072, 1, 27, 131072, 1, 28, 131072, 1, 29, 131072, 1, 30, 131072, 1, 31, 131072, 1, 32, 131072, 1, 33, 131072, 1, 34, 131072, 1, 35, 131072, 1, 36, 131072, 1, 37, 131072, 1, 38, 131072, 1, 39, 131072, 1, 40, 131072, 1, 41, 131072, 1, 42, 131072, 1, 65536, 65536, 2, 131072, 65536, 2, 196608, 65536, 2, 262144, 65536, 2, 327680, 65536, 2, 393216, 65536, 2, 458752, 65536, 2, 524288, 65536, 2, 589824, 65536, 2, 655360, 65536, 2, 720896, 65536, 2, 786432, 65536, 2, 851968, 65536, 2, 43, 131072, 1, 44, 131072, 1, 45, 131072, 1, 46, 131072, 1, 47, 131072, 1, 48, 131072, 1, 49, 131072, 1, 50, 131072, 1, 51, 131072, 1, 52, 131072, 1, 53, 131072, 1, 54, 196608, 1, 917504, 65536, 2, 0, 65536, 1, 983040, 65536, 2, 1048576, 65536, 2, 1114112, 65536, 2, 1179648, 65536, 2, 1245184, 65536, 2, 1310720, 65536, 2, 1376256, 65536, 2, 1441792, 65536, 2, 1507328, 65536, 2, 1572864, 65536, 3, 262145, 131072, 1, 327681, 589824, 2, 262146, 131072, 1, 327682, 589824, 1, 262147, 131072, 1, 327683, 524288, 2, 262148, 131072, 1, 327684, 524288, 2, 262149, 131072, 1, 327685, 589824, 2, 262150, 131072, 1, 327686, 589824, 1, 262151, 131072, 1, 327687, 131072, 3, 262152, 131072, 1, 327688, 589824, 2, 262153, 131072, 1, 327689, 589824, 1, 327691, 589824, 2, 327692, 655360, 9, 327693, 655360, 9, 327694, 655360, 9, 327695, 65536, 2, 262159, 65536, 1, 327690, 589824, 2, 262163, 196608, 1, 327699, 65536, 1, 393235, 65536, 2, 458771, 65536, 2, 524307, 65536, 3, 589843, 196608, 2, 655379, 196608, 3, 655378, 131072, 3, 655377, 131072, 3, 655376, 131072, 3, 655375, 589824, 1, 589839, 131072, 1, 589838, 131072, 1, 589837, 131072, 1, 589836, 131072, 1, 589835, 131072, 1, 589834, 589824, 1, 589833, 131072, 1, 589832, 131072, 1, 589831, 131072, 1, 589830, 131072, 1, 589829, 131072, 1, 589828, 589824, 2, 589827, 131072, 1, 589826, 131072, 1, 589825, 131072, 1, 655361, 131072, 3, 655362, 589824, 1, 655363, 131072, 3, 655364, 131072, 3, 655365, 131072, 3, 655366, 131072, 3, 655367, 589824, 1, 655368, 131072, 3, 655369, 131072, 3, 655370, 131072, 3, 655371, 131072, 3, 655372, 131072, 3, 655373, 131072, 3, 655374, 131072, 3, 393223, 589824, 2, 393224, 393216, 5, 393222, 327680, 5, 65590, 196608, 2, 131126, 196608, 2, 196662, 196608, 2, 262198, 196608, 2, 327734, 196608, 2, 393270, 196608, 2, 458806, 196608, 2, 524342, 196608, 2, 589878, 196608, 2, 655414, 196608, 2, 786486, 196608, 2, 720950, 196608, 2, 852022, 196608, 2, 917558, 196608, 2, 983094, 196608, 2, 1048630, 196608, 2, 1114166, 196608, 2, 1179702, 196608, 2, 1245238, 196608, 2, 1310774, 196608, 2, 1376310, 196608, 2, 1441846, 196608, 2, 1507382, 196608, 2, 1572918, 196608, 3, 1572917, 131072, 3, 1572916, 131072, 3, 1572915, 131072, 3, 1572914, 131072, 3, 1572913, 131072, 3, 1572912, 131072, 3, 1572911, 131072, 3, 1572910, 131072, 3, 1572909, 131072, 3, 1572908, 131072, 3, 1572907, 131072, 3, 1572906, 131072, 3, 1572905, 131072, 3, 1572904, 131072, 3, 1572903, 131072, 3, 1572902, 131072, 3, 1572901, 131072, 3, 1572865, 131072, 3, 1572866, 131072, 3, 1572867, 131072, 3, 1572868, 131072, 3, 1572869, 131072, 3, 1572870, 131072, 3, 1572871, 131072, 3, 1572872, 131072, 3, 1572873, 131072, 3, 1572874, 131072, 3, 1572875, 131072, 3, 1572876, 131072, 3, 1572877, 131072, 3, 1572878, 131072, 3, 1572879, 131072, 3, 1572880, 131072, 3, 1572881, 131072, 3, 1572882, 131072, 3, 1572883, 131072, 3, 1572884, 131072, 3, 1572885, 131072, 3, 1572886, 131072, 3, 1572887, 131072, 3, 1572888, 131072, 3, 1572889, 131072, 3, 1572890, 131072, 3, 1572891, 131072, 3, 1572892, 131072, 3, 1572893, 131072, 3, 1572894, 131072, 3, 1572895, 131072, 3, 1572896, 131072, 3, 1572897, 131072, 3, 1572898, 131072, 3, 1572899, 131072, 3, 1572900, 131072, 3, 327700, 131072, 1, 327701, 131072, 1, 327702, 196608, 1, 327703, 65536, 9, 327704, 131072, 9, 327705, 196608, 9, 327706, 65536, 9, 327707, 131072, 9, 327708, 196608, 9, 327709, 65536, 9, 327710, 131072, 9, 327711, 196608, 9, 327712, 131072, 1, 327713, 131072, 1, 327714, 131072, 1, 262179, 131072, 1, 327715, 589824, 1, 262154, 131072, 1, 589840, 131072, 1, 589841, 131072, 1, 589842, 131072, 1, 262155, 131072, 1, 393236, 655360, 3, 458772, 655360, 4, 393237, 720896, 3, 458773, 720896, 4, 393238, 196608, 2, 458774, 196608, 2, 524310, 196608, 3, 524309, 131072, 3, 524308, 131072, 3, 393239, 655360, 9, 393240, 655360, 9, 393241, 655360, 9, 393242, 655360, 9, 393243, 655360, 9, 393244, 655360, 9, 393245, 655360, 9, 393246, 655360, 9, 393247, 655360, 9, 458783, 655360, 9, 524319, 655360, 9, 524318, 655360, 9, 524317, 655360, 9, 524316, 655360, 9, 524315, 655360, 9, 524314, 655360, 9, 524313, 655360, 9, 524312, 655360, 9, 458776, 655360, 9, 458775, 655360, 9, 458777, 655360, 9, 458778, 655360, 9, 458779, 655360, 9, 458780, 655360, 9, 458781, 655360, 9, 458782, 655360, 9, 524311, 655360, 9, 1441793, 655360, 12, 1507330, 655360, 12, 1507329, 655360, 9, 1376257, 786432, 9, 1441794, 786432, 12, 1507331, 786432, 9, 1441795, 720896, 12, 1507333, 655360, 9, 1441797, 851968, 9, 1507332, 655360, 12, 262182, 131072, 1, 262183, 131072, 1, 262184, 131072, 1, 262185, 131072, 1, 262186, 131072, 1, 262187, 131072, 1, 262188, 131072, 1, 262189, 131072, 1, 262190, 131072, 1, 262191, 131072, 1, 262192, 131072, 1, 262193, 131072, 1, 65575, 327680, 5, 65577, 393216, 5, 65576, 131072, 3, 262194, 131072, 1, 327730, 524288, 2, 393266, 524288, 2, 458802, 524288, 2, 524338, 524288, 2, 589874, 524288, 2, 655410, 524288, 2, 720946, 524288, 2, 786482, 524288, 2, 852018, 524288, 2, 917554, 524288, 2, 983090, 524288, 2, 1048626, 524288, 2, 1114162, 524288, 2, 1179698, 524288, 2, 1245234, 524288, 2, 1310770, 524288, 2, 1376306, 524288, 2, 1441842, 524288, 2, 1507378, 524288, 2, 393248, 327680, 2, 458784, 327680, 2, 524320, 327680, 2, 589856, 327680, 2, 589844, 131072, 3, 589845, 131072, 3, 589846, 131072, 3, 589847, 131072, 3, 589848, 131072, 3, 589849, 131072, 3, 589850, 131072, 3, 589851, 131072, 3, 589852, 131072, 3, 589853, 131072, 3, 589854, 131072, 3, 589855, 131072, 3, 327718, 196608, 2, 393254, 196608, 2, 458790, 196608, 2, 524326, 196608, 2, 589862, 196608, 2, 655398, 196608, 2, 393251, 65536, 2, 458787, 65536, 2, 524323, 65536, 2, 589859, 65536, 2, 655395, 65536, 2, 720931, 65536, 2, 393249, 655360, 3, 458785, 655360, 4, 393250, 720896, 3, 458786, 720896, 4, 524321, 131072, 3, 524322, 131072, 3, 786467, 65536, 2, 917539, 65536, 2, 852003, 65536, 2, 917540, 131072, 1, 917541, 131072, 1, 917542, 131072, 1, 917543, 131072, 1, 917544, 131072, 1, 917545, 131072, 1, 852010, 327680, 1, 786475, 327680, 1, 720940, 327680, 1, 655399, 524288, 2, 655400, 524288, 2, 655401, 393216, 5, 589866, 393216, 5, 589865, 524288, 2, 589864, 524288, 2, 589863, 655360, 12, 720941, 196608, 2, 720942, 196608, 2, 655406, 196608, 2, 589870, 196608, 2, 524334, 196608, 2, 458798, 196608, 2, 393255, 393216, 5, 327720, 393216, 5, 327719, 196608, 2, 524327, 655360, 12, 458791, 655360, 12, 1245224, 655360, 5, 1310760, 589824, 2, 1376296, 655360, 5, 1441832, 589824, 2, 1507368, 655360, 5, 1441837, 589824, 2, 1310763, 589824, 2, 1179689, 589824, 2, 786478, 196608, 2, 852014, 196608, 2, 917550, 196608, 2, 983086, 196608, 2, 1048622, 196608, 2, 917547, 196608, 2, 983084, 327680, 5, 1048621, 327680, 5, 917546, 196608, 2, 917548, 196608, 2, 852012, 196608, 2, 852011, 196608, 2, 786476, 196608, 2, 786477, 196608, 2, 852013, 196608, 2, 917549, 196608, 2, 983085, 196608, 2, 589857, 196608, 2, 589858, 196608, 2, 1507360, 655360, 5, 1441824, 589824, 1, 1376288, 655360, 5, 1310752, 589824, 1, 1245216, 393216, 2, 1179685, 131072, 9, 1310755, 131072, 9, 1179680, 393216, 1, 917538, 327680, 5, 852001, 327680, 5, 786464, 327680, 5, 720927, 327680, 5, 655390, 327680, 5, 655391, 327680, 2, 655392, 327680, 2, 655393, 327680, 2, 655394, 327680, 2, 720930, 327680, 2, 786466, 327680, 2, 852002, 327680, 2, 786465, 327680, 2, 720929, 327680, 2, 720928, 327680, 2, 1114143, 393216, 1, 1048606, 393216, 1, 983069, 393216, 1, 917532, 393216, 1, 851995, 393216, 1, 851994, 131072, 1, 851993, 131072, 1, 851992, 131072, 1, 851991, 131072, 1, 851990, 131072, 1, 851989, 131072, 1, 917525, 327680, 2, 1245185, 131072, 1, 1245186, 131072, 1, 1245187, 131072, 1, 1245188, 131072, 1, 1245189, 131072, 1, 1245190, 131072, 1, 1245191, 131072, 1, 1245192, 131072, 1, 1310728, 131072, 1, 1376264, 131072, 1, 917524, 131072, 1, 983060, 196608, 2, 1048596, 196608, 2, 1048595, 196608, 2, 1048594, 196608, 2, 1048593, 196608, 2, 1048592, 196608, 2, 1048591, 196608, 2, 1048590, 196608, 2, 1048589, 196608, 2, 1048588, 196608, 2, 1048587, 196608, 2, 1048586, 196608, 2, 1048585, 196608, 2, 1048584, 196608, 2, 1048583, 196608, 2, 1048582, 196608, 2, 1048581, 196608, 2, 1048580, 196608, 2, 983044, 196608, 2, 917508, 196608, 2, 1376265, 196608, 1, 1376266, 196608, 1, 1376267, 196608, 1, 1376268, 196608, 1, 1376269, 196608, 1, 1376270, 196608, 1, 1376271, 196608, 1, 1376272, 196608, 1, 1376273, 196608, 1, 1376274, 196608, 1, 1376275, 196608, 1, 1376276, 196608, 1, 1376277, 196608, 1, 1245205, 327680, 1, 1310741, 393216, 2, 1179670, 327680, 1, 1114136, 131072, 9, 1179675, 131072, 9, 1310749, 131072, 9, 1376284, 131072, 9, 1245206, 196608, 2, 1245207, 131072, 9, 1245208, 131072, 9, 1245209, 131072, 9, 1245210, 131072, 9, 1310742, 393216, 5, 1441818, 131072, 9, 655386, 196608, 1, 655387, 196608, 1, 655388, 393216, 5, 655385, 327680, 5)
+
+[node name="Killzone" parent="." instance=ExtResource("4_3dryh")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+position = Vector2(276, 154)
+shape = SubResource("RectangleShape2D_rku1e")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Killzone"]
+position = Vector2(768, 394)
+shape = SubResource("RectangleShape2D_rku1e")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Killzone"]
+position = Vector2(769, 71)
+shape = SubResource("RectangleShape2D_rku1e")
+
+[node name="Enemies" type="Node" parent="."]
+
+[node name="Enemy" parent="Enemies" instance=ExtResource("7_1l0tm")]
+position = Vector2(345, 65)
+speed = 180
+
+[node name="Enemy2" parent="Enemies" instance=ExtResource("7_1l0tm")]
+position = Vector2(203, 320)
+speed = 150
+
+[node name="Player" parent="." instance=ExtResource("2_qxrlw")]
+position = Vector2(40, 38)
+
+[node name="doors" type="Node" parent="."]
+
+[node name="Door" parent="doors" instance=ExtResource("6_1l0tm")]
+position = Vector2(120, 128)
+
+[node name="Door2" parent="doors" instance=ExtResource("6_1l0tm")]
+position = Vector2(648, 48)
+ID = 2
+
+[node name="Door3" parent="doors" instance=ExtResource("6_1l0tm")]
+position = Vector2(102, 288)
+ID = 3
+
+[node name="Door4" parent="doors" instance=ExtResource("6_1l0tm")]
+position = Vector2(425, 192)
+ID = 7
+
+[node name="Door5" parent="doors" instance=ExtResource("6_1l0tm")]
+position = Vector2(197, 368)
+ID = 5
+
+[node name="Checkpoints" type="Node" parent="."]
+
+[node name="checkpoint" parent="Checkpoints" instance=ExtResource("8_v158k")]
+position = Vector2(58, 124)
+
+[node name="checkpoint2" parent="Checkpoints" instance=ExtResource("8_v158k")]
+position = Vector2(568, 52)
+ID = 2
+
+[node name="checkpoint3" parent="Checkpoints" instance=ExtResource("8_v158k")]
+position = Vector2(408, 195)
+ID = 3
+
+[node name="checkpoint4" parent="Checkpoints" instance=ExtResource("8_v158k")]
+position = Vector2(128, 291)
+ID = 5
+
+[node name="Win Area" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Win Area"]
+position = Vector2(68.5, 358)
+shape = SubResource("RectangleShape2D_rfjv2")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = ExtResource("13_rfjv2")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = ExtResource("5_wowpa")
+volume_db = -5.0
+autoplay = true
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 22.0
+offset_right = 370.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.672064, 0.672064, 0.672064, 1)
+theme_override_fonts/font = ExtResource("5_1phco")
+theme_override_font_sizes/font_size = 14
+text = "You have to find the treasure"
+
+[connection signal="body_entered" from="Win Area" to="." method="_on_win_area_body_entered"]
+[connection signal="finished" from="Sounds/AudioStreamPlayer2D2" to="." method="_on_audio_stream_player_2d_2_finished"]
+[connection signal="finished" from="Sounds/AudioStreamPlayer2D" to="." method="_on_audio_stream_player_2d_finished"]

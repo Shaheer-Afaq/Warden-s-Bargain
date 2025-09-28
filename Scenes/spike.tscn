@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://w0gmprp6b5dm"]
+
+[ext_resource type="PackedScene" uid="uid://kpikmeagpr6i" path="res://Scenes/killzone.tscn" id="1_1hotg"]
+[ext_resource type="Texture2D" uid="uid://cj0p7iw7uxicr" path="res://Assets/spikes.png" id="2_2mnih"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fhxds"]
+size = Vector2(8, 10)
+
+[node name="Spike" type="Node2D"]
+
+[node name="Killzone" parent="." instance=ExtResource("1_1hotg")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_fhxds")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_2mnih")

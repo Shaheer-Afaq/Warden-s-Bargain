@@ -1,0 +1,155 @@
+[gd_scene load_steps=22 format=3 uid="uid://dvrgdq73uv6pt"]
+
+[ext_resource type="Script" uid="uid://duejin7t7m04o" path="res://Scripts/enemy.gd" id="1_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://dk871jse7n8ma" path="res://Assets/enemy_run.png" id="2_afpow"]
+[ext_resource type="PackedScene" uid="uid://kpikmeagpr6i" path="res://Scenes/killzone.tscn" id="3_afpow"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81lx3"]
+atlas = ExtResource("2_afpow")
+region = Rect2(2200, 4400, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fs34"]
+atlas = ExtResource("2_afpow")
+region = Rect2(3300, 4400, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2md8b"]
+atlas = ExtResource("2_afpow")
+region = Rect2(4400, 4400, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n41ba"]
+atlas = ExtResource("2_afpow")
+region = Rect2(5500, 4400, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8twy"]
+atlas = ExtResource("2_afpow")
+region = Rect2(6600, 4400, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sgvmm"]
+atlas = ExtResource("2_afpow")
+region = Rect2(0, 5500, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80quj"]
+atlas = ExtResource("2_afpow")
+region = Rect2(1100, 5500, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5367s"]
+atlas = ExtResource("2_afpow")
+region = Rect2(2200, 5500, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxw4s"]
+atlas = ExtResource("2_afpow")
+region = Rect2(3300, 5500, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5hyb"]
+atlas = ExtResource("2_afpow")
+region = Rect2(4400, 5500, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho6ph"]
+atlas = ExtResource("2_afpow")
+region = Rect2(5500, 5500, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6g6g"]
+atlas = ExtResource("2_afpow")
+region = Rect2(6600, 5500, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ro0h"]
+atlas = ExtResource("2_afpow")
+region = Rect2(0, 6600, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ja44b"]
+atlas = ExtResource("2_afpow")
+region = Rect2(1100, 6600, 1100, 1100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uhxbe"]
+atlas = ExtResource("2_afpow")
+region = Rect2(2200, 6600, 1100, 1100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ajh6i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81lx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fs34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2md8b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n41ba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8twy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sgvmm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80quj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5367s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxw4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5hyb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho6ph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b6g6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ro0h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ja44b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uhxbe")
+}],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_afpow"]
+size = Vector2(10, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81lx3"]
+size = Vector2(10, 23)
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 17
+script = ExtResource("1_1f0kj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.05, 0.05)
+sprite_frames = SubResource("SpriteFrames_ajh6i")
+autoplay = "default"
+frame_progress = 0.0463297
+
+[node name="Killzone" parent="." instance=ExtResource("3_afpow")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_afpow")
+
+[node name="RayCastRight" type="RayCast2D" parent="."]
+position = Vector2(0, 12)
+target_position = Vector2(18, 0)
+collision_mask = 17
+
+[node name="RayCastLeft" type="RayCast2D" parent="."]
+position = Vector2(0, 12)
+target_position = Vector2(-18, 0)
+collision_mask = 17
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_81lx3")
